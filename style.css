@@ -497,3 +497,16 @@ a.tile { text-decoration: none; }
 }
 .dark-page .item .art img, .dark-page .feature-art img { outline: 4px solid #fff; outline-offset: 0; }
 .go-row.go-under { margin-top: 28px; }
+
+/* Prints page: banner headings and gallery subheadings */
+.sub-head { text-align: center; margin: 72px 0 32px; }
+.sub-head .display { font-size: clamp(20px, 2.2vw, 28px); }
+.sub-head p { margin: 10px auto 0; font-size: 16px; color: #444; }
+.shop-photo { display: flex; flex-wrap: wrap; justify-content: center; }
+.shop-photo .item { width: calc((100% - 64px) / 3); }
+.dark-page .prints-main .section-head { background: #141414; border-top: 3px solid var(--logo-pink); padding: 30px 24px 32px; }
+.dark-page .prints-main .section-head .kicker { color: var(--logo-pink); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; }
+.dark-page .sub-head .display { display: inline-block; padding-bottom: 8px; border-bottom: 2px solid var(--logo-pink); }
+.dark-page .sub-head p { color: #b5b5b5; }
+@media (max-width: 900px) { .shop-photo .item { width: calc((100% - 16px) / 2); } }
+@media (max-width: 640px) { .shop-photo .item { width: 100%; } .sub-head { margin: 48px 0 20px; } .dark-page .prints-main .section-head { padding: 20px 16px 22px; } }
