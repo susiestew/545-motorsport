@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1797698719">
+  <link rel="stylesheet" href="style.css?v=">
 </head>
 <body class="dark-page">
 <header class="top">
@@ -85,7 +85,7 @@
       <div class="item"><figure><div class="art"><img src="img/prints/brake-lights.jpg?v=1" alt="A rally car heads down the service park road towards a pink sunset sky" width="1600" height="1061" loading="lazy"></div><figcaption><span class="name">Brake Lights</span></figcaption></figure></div>
       <div class="item"><figure><div class="art"><img src="img/prints/service-park-at-dusk.jpg?v=1" alt="Car 78, a classic rally car, rolls through the service park at dusk with its headlights on" width="1600" height="1061" loading="lazy"></div><figcaption><span class="name">Service Park at Dusk</span></figcaption></figure></div>
       <div class="item"><figure><div class="art"><img src="img/prints/number-50.jpg?v=1" alt="A white classic rally car, number 50, waiting in the service area" width="1600" height="1061" loading="lazy"></div><figcaption><span class="name">Number 50</span></figcaption></figure></div>
-      <div class="item"><figure><div class="art"><img src="img/prints/sun-on-the-circuit.jpg?v=1" alt="Saloon race cars coming out of a corner on a hillside circuit in the sun" width="1600" height="1061" loading="lazy"></div><figcaption><span class="name">Sun on the Circuit</span></figcaption></figure></div>
+      <div class="item"><figure><div class="art"><img src="img/prints/the-chase.jpg?v=1" alt="Saloon race cars coming out of a corner on a hillside circuit in the sun" width="1600" height="1061" loading="lazy"></div><figcaption><span class="name">The Chase</span></figcaption></figure></div>
       <div class="item"><figure><div class="art"><img src="img/prints/light-trails.jpg?v=1" alt="Streaks of coloured light from cars racing past at night" width="1600" height="1061" loading="lazy"></div><figcaption><span class="name">Light Trails</span></figcaption></figure></div>
     </div>
     <div class="note">
@@ -122,6 +122,39 @@
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
     document.addEventListener("click", function (e) { if (!top.contains(e.target)) close(); });
+  })();
+</script>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-prev" type="button" aria-label="Previous image">&#8249;</button>
+  <figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>
+  <button class="lb-next" type="button" aria-label="Next image">&#8250;</button>
+</div>
+<script>
+  (function () {
+    var lb = document.getElementById("lightbox"), img = lb.querySelector(".lb-img"), cap = lb.querySelector(".lb-cap");
+    var group = [], idx = 0, lastFocus = null;
+    function caption(el) { var f = el.closest("figure"); var n = f && f.querySelector(".name"); if (n) return n.textContent; var h = el.closest(".feature"); return h ? "Night Shift" : ""; }
+    function show(i) { idx = (i + group.length) % group.length; var el = group[idx]; img.src = el.currentSrc || el.src; img.alt = el.alt; cap.textContent = caption(el);
+      lb.querySelector(".lb-prev").hidden = lb.querySelector(".lb-next").hidden = group.length < 2; }
+    function open(el) { var wrap = el.closest(".shop, .feature"); group = [].slice.call(wrap.querySelectorAll("img")); lastFocus = document.activeElement;
+      show(group.indexOf(el)); lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); }
+    function close() { lb.hidden = true; img.removeAttribute("src"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+    [].forEach.call(document.querySelectorAll(".shop .art img, .feature-art img"), function (el) {
+      el.classList.add("zoomable"); el.tabIndex = 0; el.setAttribute("role", "button");
+      el.addEventListener("click", function () { open(el); });
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(el); } });
+    });
+    lb.querySelector(".lb-close").addEventListener("click", close);
+    lb.querySelector(".lb-prev").addEventListener("click", function (e) { e.stopPropagation(); show(idx - 1); });
+    lb.querySelector(".lb-next").addEventListener("click", function (e) { e.stopPropagation(); show(idx + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb || e.target === img || e.target.classList.contains("lb-fig")) close(); });
+    document.addEventListener("keydown", function (e) { if (lb.hidden) return;
+      if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(idx - 1); else if (e.key === "ArrowRight") show(idx + 1); });
+    var x0 = null;
+    lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); });
   })();
 </script>
 </body>
