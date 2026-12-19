@@ -142,8 +142,8 @@ a { color: inherit; }
 .go i::before {
   content: "";
   width: 8px; height: 8px;
-  border-right: 2px solid currentColor;
-  border-top: 2px solid currentColor;
+  border-right: 2.5px solid var(--logo-pink);
+  border-top: 2.5px solid var(--logo-pink);
   transform: translateX(-2px) rotate(45deg);
 }
 .go:hover i { background: var(--white); color: var(--black); border-color: var(--white); }
